@@ -71,6 +71,9 @@ categoryMap:
   R: r
   RUST: rust
   FreeRTOS: freertos
+  机器人: robot
+  C语言: c-language
+  Kinematics: kinematics
   # Add more as needed:
   # 书摘: reading
   # 后端: back-end

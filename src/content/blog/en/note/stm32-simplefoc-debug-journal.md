@@ -106,7 +106,7 @@ Actual code inspection revealed **PID sign parameters were not inverted** — th
 
 ### Symptom
 
-Motor "dies" every few tens of seconds — auto-print stops, motor 吸附在磁极位 (stuck at magnetic pole position), serial commands unresponsive.
+Motor "dies" every few tens of seconds — auto-print stops, motor sticks to the magnetic pole position (stuck at magnetic pole position), serial commands unresponsive.
 
 ### Investigation
 
@@ -151,7 +151,7 @@ if ((int)tick_count - (int)last_ctrl_tick >= 10)
 
 C11 Standard §6.3.1.1: when `uint16_t` (narrower than `int`) participates in arithmetic, it's first promoted to `int` (signed). **The unsigned wrap-around behavior is destroyed during promotion**.
 
-This is a very subtle bug — the code logic looks correct (unsigned subtraction naturally wraps), but the compiler turns it into signed arithmetic, producing a negative number on overflow, making the comparison 永远不成立 (never true).
+This is a very subtle bug — the code logic looks correct (unsigned subtraction naturally wraps), but the compiler turns it into signed arithmetic, producing a negative number on overflow, making the comparison never true (never true).
 
 ### Fix
 

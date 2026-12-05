@@ -35,8 +35,8 @@ function CloseIcon({ className }: { className?: string }) {
   );
 }
 
-export default function SearchDialog() {
-  const { t } = useTranslation();
+export default function SearchDialog({ locale }: { locale?: string }) {
+  const { t } = useTranslation(locale);
   const isOpen = useStore($isSearchOpen);
   const { containerRef } = useSearchKeyboardNav(isOpen);
 
@@ -174,9 +174,9 @@ export default function SearchDialog() {
 /**
  * Search trigger button component
  */
-export function SearchTrigger({ className }: { className?: string }) {
+export function SearchTrigger({ className, locale }: { className?: string; locale?: string }) {
   const isMounted = useIsMounted();
-  const { t } = useTranslation();
+  const { t } = useTranslation(locale);
 
   // Only compute platform-specific shortcut after mount to avoid hydration mismatch
   const title = useMemo(() => {

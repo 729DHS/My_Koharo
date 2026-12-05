@@ -3,7 +3,6 @@ import HomeSider from '@components/layout/HomeSider.astro';
 import PostList from '@components/post/PostList.astro';
 import SeriesCover from '@components/ui/cover/SeriesCover.astro';
 import { CONTENT_PADDING } from '@constants/layout';
-import { siteConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
 import type { FeaturedSeriesItem } from '@lib/config/types';
@@ -11,6 +10,7 @@ import { getEnabledSeries, getPostsByCategory, translateSeriesField } from '@lib
 import { toPostCardDataList } from '@lib/content/transforms';
 import type { GetStaticPaths } from 'astro';
 import { getLocaleFromUrl, localizedPath, t } from '@/i18n';
+import { getSiteTitle } from '@/i18n/site';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const enabledSeries = getEnabledSeries();
@@ -36,9 +36,10 @@ const seriesPosts = series.categoryName
 const seriesFullName = translateSeriesField(series.slug, 'fullName', series.fullName, locale);
 const seriesLabel = translateSeriesField(series.slug, 'label', series.label, locale);
 const pageTitle = seriesFullName || seriesLabel || series.categoryName;
+const seriesDescription = translateSeriesField(series.slug, 'description', series.description, locale);
 ---
 
-<Layout title={`${pageTitle} | ${siteConfig.title}`} description={series.description?.slice(0, 160)}>
+<Layout title={`${pageTitle} | ${getSiteTitle(locale)}`} description={seriesDescription?.slice(0, 160)}>
   <TwoColumnLayout>
     <SeriesCover slot="cover" series={series} />
     <HomeSider slot="sider" />

@@ -1,4 +1,5 @@
 import { useIsMounted } from '@hooks/useIsMounted';
+import { useTranslation } from '@hooks/useTranslation';
 import { cn } from '@lib/utils';
 import { useStore } from '@nanostores/react';
 import { christmasEnabled, disableChristmas, ornamentHidden, toggleChristmas } from '@store/christmas';
@@ -159,6 +160,7 @@ function getInitialState() {
 }
 
 export function ChristmasOrnamentToggle() {
+  const { t } = useTranslation();
   const storeValue = useStore(christmasEnabled);
   const isOrnamentHidden = useStore(ornamentHidden);
   const shouldReduceMotion = useReducedMotion();
@@ -242,7 +244,7 @@ export function ChristmasOrnamentToggle() {
             onKeyDown={handleKeyDown}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            aria-label={isEnabled ? '关闭圣诞模式' : '开启圣诞模式'}
+            aria-label={isEnabled ? t('christmas.disable') : t('christmas.enable')}
             aria-pressed={isEnabled}
             type="button"
           >
@@ -260,7 +262,7 @@ export function ChristmasOrnamentToggle() {
                   className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2"
                 >
                   <div className="whitespace-nowrap rounded-full border border-white/10 bg-red-950/90 px-3 py-1 font-medium text-[10px] text-white shadow-md">
-                    {isEnabled ? '下拉关闭' : '下拉开启'}
+                    {isEnabled ? t('christmas.pullToClose') : t('christmas.pullToOpen')}
                   </div>
                 </motion.div>
               )}

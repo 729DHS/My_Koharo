@@ -24,7 +24,7 @@ import CodeBlockFullscreen from '@components/markdown/CodeBlockFullscreen';
 import DiagramFullscreen from '@components/markdown/DiagramFullscreen';
 import ImageLightbox from '@components/markdown/ImageLightbox';
 import { Toaster } from '@components/ui/sonner';
-import { bgmConfig, christmasConfig, seoConfig, siteConfig } from '@constants/site-config';
+import { bgmConfig, christmasConfig, siteConfig } from '@constants/site-config';
 import { getOgImageUrl } from '@lib/seo/og-image';
 import Analytics from '@vercel/analytics/astro';
 import LoadingIndicator from 'astro-loading-indicator/component';
@@ -40,21 +40,20 @@ import {
   localizedPath,
   stripLocaleFromPath,
 } from '@/i18n';
+import { getSiteDescription, getSiteSeoTitle, getSiteTitle } from '@/i18n/site';
 
 import '@styles/index.css';
 
-const {
-  title = seoConfig.title,
-  description = seoConfig.description,
-  siderType,
-  post,
-  canonical: canonicalOverride,
-} = Astro.props;
+const { title, description, siderType, post, canonical: canonicalOverride } = Astro.props;
 // TODO: siderType should be custom in router file, not in layout
 
 // i18n: derive locale from URL and compute BCP 47 lang tag
 const locale = getLocaleFromUrl(Astro.url.pathname);
 const htmlLang = getHtmlLang(locale);
+
+// Locale-aware fallbacks: the English site must never show the Chinese site name
+const pageTitle = title ?? getSiteSeoTitle(locale);
+const pageDescription = description ?? getSiteDescription(locale);
 
 // Detect if current page is a post page for mobile header (locale-prefix safe)
 const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
@@ -89,39 +88,105 @@ const canonicalHref = canonicalOverride ?? Astro.url.href;
     <LoadingIndicator color="#e9536a" />
     <Tooltips />
     <Analytics />
-    <!-- SEO 元数据由 astro-seo 管理 -->
+    <!-- SEO metadata is managed by astro-seo -->
     <SEO
-      title={title}
-      description={description}
+      title={pageTitle}
+      description={pageDescription}
       canonical={canonicalHref}
       openGraph={{
         basic: {
-          title: title,
+          title: pageTitle,
           type: 'website',
           image: ogImage || '',
           url: Astro.url.href,
         },
         optional: {
           siteName: siteConfig.name,
-          description: description,
+          description: pageDescription,
         },
       }}
       twitter={{
         card: ogImage ? 'summary_large_image' : 'summary',
-        title: title,
-        description: description,
+        title: pageTitle,
+        description: pageDescription,
         ...(ogImage && { image: ogImage }),
       }}
       extend={{
         meta: [{ name: 'author', content: siteConfig.author || '' }],
       }}
     />
-    <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={rssHref} />
+    <link rel="alternate" type="application/rss+xml" title={getSiteTitle(locale)} href={rssHref} />
     {/* hreflang alternate links for SEO — only output when multiple locales are configured */}
     {isI18nEnabled && hreflangLinks.map(({ lang, href }) => (
       <link rel="alternate" hreflang={lang} href={href} />
     ))}
     {isI18nEnabled && <link rel="alternate" hreflang="x-default" href={xDefaultHref} />}
+
+    <script is:inline define:vars={{ i18nSupportedLocales: localeList, i18nDefaultLocale: defaultLocale }}>
+      // Locale auto-switch
+      // Priority: 1. explicit user choice (localStorage.locale) > 2. system/browser language on the first visit
+      // An explicit choice is always respected; auto-detection only runs on the first visit
+      (function () {
+        try {
+          var KEY = 'locale';
+          var AUTO_KEY = 'locale-auto';
+          var supported = i18nSupportedLocales;
+          var def = i18nDefaultLocale;
+          var path = window.location.pathname || '/';
+
+          // The 404 page has no locale mirror — skip the redirect to avoid a dead /en/404
+          if (/(^|\/)404(\.html)?$/.test(path)) return;
+
+          var segments = path.split('/').filter(Boolean);
+          var current =
+            segments.length > 0 && segments[0] !== def && supported.indexOf(segments[0]) !== -1 ? segments[0] : def;
+
+          function stripPrefix(p) {
+            var parts = p.split('/').filter(Boolean);
+            if (parts.length > 0 && parts[0] !== def && supported.indexOf(parts[0]) !== -1) {
+              parts = parts.slice(1);
+              return parts.length ? '/' + parts.join('/') : '/';
+            }
+            return p;
+          }
+
+          function toLocale(p, loc) {
+            var base = stripPrefix(p);
+            if (loc === def) return base;
+            return base === '/' ? '/' + loc : '/' + loc + base;
+          }
+
+          function detectLocale() {
+            var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            for (var i = 0; i < list.length; i++) {
+              var base = String(list[i] || '').toLowerCase().split('-')[0];
+              if (supported.indexOf(base) !== -1) return base;
+            }
+            return null;
+          }
+
+          var stored = localStorage.getItem(KEY);
+          var target = null;
+
+          if (stored && supported.indexOf(stored) !== -1) {
+            // The user chose explicitly — always respect it
+            target = stored;
+          } else if (localStorage.getItem(AUTO_KEY) !== '1') {
+            // First visit — mark it and probe the system language once
+            localStorage.setItem(AUTO_KEY, '1');
+            target = detectLocale();
+          }
+
+          if (!target || target === current) return;
+
+          var dest = toLocale(path, target);
+          if (dest === path) return;
+          window.location.replace(dest);
+        } catch (error) {
+          // Silently degrade when localStorage is unavailable
+        }
+      })();
+    </script>
 
     <script is:inline>
       // 主题系统 - 立即执行以防止 FOUC（无样式内容闪烁）
@@ -173,7 +238,7 @@ const canonicalHref = canonicalOverride ?? Astro.url.href;
       })();
     </script>
 
-    <!-- 子页面可通过 slot="head" 注入额外的 head 内容（如 JSON-LD） -->
+    <!-- Sub-pages can inject extra head content (e.g. JSON-LD) through slot="head" -->
     <slot name="head" />
 
     <script>

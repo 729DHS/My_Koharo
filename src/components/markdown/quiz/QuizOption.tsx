@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation';
 import { cn } from '@lib/utils';
 
 interface QuizOptionProps {
@@ -11,6 +12,7 @@ interface QuizOptionProps {
 }
 
 export function QuizOption({ index, html, isCorrect, isSelected, revealed, disabled, onClick }: QuizOptionProps) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
@@ -25,7 +27,7 @@ export function QuizOption({ index, html, isCorrect, isSelected, revealed, disab
       )}
       onClick={onClick}
       disabled={disabled}
-      aria-label={`选项 ${String.fromCharCode(65 + index)}`}
+      aria-label={t('quiz.optionLabel', { label: String.fromCharCode(65 + index) })}
       aria-pressed={isSelected}
     >
       <span

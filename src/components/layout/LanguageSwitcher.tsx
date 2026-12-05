@@ -29,6 +29,15 @@ function getServerPathname() {
   return '/';
 }
 
+/** Persist an explicit locale choice so the auto-detect script stops overriding it. */
+function persistLocaleChoice(locale: string) {
+  try {
+    localStorage.setItem('locale', locale);
+  } catch {
+    // localStorage unavailable (private mode) — ignore
+  }
+}
+
 interface LanguageSwitcherProps {
   /** Initial locale code from SSR (e.g., 'zh', 'en') */
   locale: string;
@@ -54,6 +63,7 @@ const LanguageSwitcherComponent = ({ locale: _ssrLocale, className }: LanguageSw
             <a
               key={entry.code}
               href={targetUrl}
+              onClick={() => persistLocaleChoice(entry.code)}
               className={cn(
                 'group px-4 py-2 text-sm outline-hidden transition-colors duration-300 hover:bg-gradient-shoka-button',
                 {

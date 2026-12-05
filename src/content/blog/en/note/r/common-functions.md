@@ -1,6 +1,6 @@
 ---
 title: R Language Common Functions
-link: r-functions
+link: R_functions
 date: 2026-03-25 14:17:26
 description: R language common functions
 tags:

@@ -1,6 +1,6 @@
 ---
 import { buildTagPath } from '@lib/content/tags';
-import { localizedPath } from '@/i18n';
+import { getLocaleFromUrl, localizedPath, t } from '@/i18n';
 
 interface TagCloudItem {
   tag: string;
@@ -13,11 +13,13 @@ interface Props {
   heading?: string;
 }
 
-const { tags, locale, heading = '词云' } = Astro.props as Props;
+const { tags, locale = getLocaleFromUrl(Astro.url.pathname), heading } = Astro.props as Props;
 
 if (!tags.length) {
   return null;
 }
+
+const resolvedHeading = heading ?? t(locale, 'tag.cloud');
 
 const sortedTags = [...tags].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 
@@ -80,7 +82,7 @@ const getPositionStyle = (index: number, count: number) => {
 
 <section class="mx-4 mt-6 rounded-2xl border border-white/20 bg-white/5 px-4 py-4 backdrop-blur-sm md:mx-0">
   <h2 class="mb-1 px-6 py-5 font-bold text-muted-foreground text-2xl/9 md:px-6 md:text-xl/9">
-    {heading}
+    {resolvedHeading}
   </h2>
   <div class="relative h-[28rem] overflow-hidden rounded-xl bg-gradient-to-br from-white/5 via-transparent to-white/10 md:h-[22rem]">
     {

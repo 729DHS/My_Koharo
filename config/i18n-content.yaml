@@ -6,23 +6,54 @@
 #
 # Structure:
 #   <locale>:
+#     site:             { title?, description? }
+#     friends:          { intro: { title?, subtitle?, applyTitle?, applyDesc?, exampleYaml? } }
 #     categories:    { <slug>: <translated name> }
 #     series:        { <slug>: { label?, fullName?, description? } }
 #     featuredCategories: { <link>: { label?, description? } }
 # =============================================================================
 
 en:
+  site:
+    title: "729DHS's Blog"
+    description: "729DHS's Blog — notes and hands-on write-ups on MCU development, Linux, robotics and embedded projects. Covers STM32, FreeRTOS, Rust, R and more."
+
+  friends:
+    intro:
+      title: Friend Links
+      subtitle: Swap links are welcome!
+      applyTitle: Apply for a Friend Link
+      applyDesc: Please leave a comment on this page in the following format
+      exampleYaml: |
+        - site: Your Blog Name # Blog name
+          url: https://your-blog.com/ # Blog URL
+          owner: Your Nickname # Owner nickname
+          desc: Short description # Site description
+          image: https://your-blog.com/avatar.jpg # Avatar URL
+          color: "#ffc0cb" # Theme color (optional)
+
   categories:
     life: Life
     note: Notes
     tools: Tools
     weekly: Weekly
     front-end: Frontend
+    stm32: STM32
+    r: R
+    rust: Rust
+    freertos: FreeRTOS
+    robot: Robotics
+    c-language: C
+    kinematics: Kinematics
 
   series:
     weekly:
       label: My Weekly
       fullName: My Tech Weekly
+      description: |
+        A sample configuration for the weekly / series article feature.
+        Use it to publish regularly updated series such as a tech weekly or a reading-notes series.
+        Set `enabled: false` to turn the feature off.
 
   featuredCategories:
     life:
@@ -34,17 +65,37 @@ en:
     note/front-end:
       label: Frontend
       description: Frontend technologies
+    note/stm32:
+      label: STM32
+      description: STM32 development notes and projects
+    note/r:
+      label: R
+      description: R language tutorials and practice
+    note/rust:
+      label: RUST
+      description: RUST language tutorials and practice
     tools:
       label: Tools
       description: Tool usage and productivity
 
 ja:
+  site:
+    title: "氵工のブログ"
+    description: "氵工のブログ — マイコン開発、Linux、ロボット工学、組込みプロジェクトに関する学習ノートと実践記録。STM32、FreeRTOS、Rust、R言語などを扱います。"
+
   categories:
     life: 日常
     note: ノート
     tools: ツール
     weekly: 週刊
     front-end: フロントエンド
+    stm32: STM32
+    r: R
+    rust: Rust
+    freertos: FreeRTOS
+    robot: ロボット
+    c-language: C
+    kinematics: 運動学
 
   series:
     weekly:

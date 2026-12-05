@@ -20,9 +20,10 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
 const seriesLabel = translateSeriesField(series.slug, 'label', series.label, locale);
 const seriesFullName = translateSeriesField(series.slug, 'fullName', series.fullName, locale);
 const seriesTitle = seriesFullName || seriesLabel || series.categoryName;
+const seriesDescription = translateSeriesField(series.slug, 'description', series.description, locale);
 
 // Convert Markdown description to HTML and sanitize for XSS protection
-const rawHtml = series.description ? await marked.parse(series.description) : '';
+const rawHtml = seriesDescription ? await marked.parse(seriesDescription) : '';
 const descriptionHtml = getSanitizeHtml(rawHtml);
 ---
 
@@ -102,7 +103,7 @@ const descriptionHtml = getSanitizeHtml(rawHtml);
 
     <!-- Description -->
     {
-      series.description && (
+      seriesDescription && (
         <div class="shadow-text mt-8 max-w-3xl text-center">
           <div class="prose prose-invert mx-auto text-sm leading-relaxed md:text-xs" set:html={descriptionHtml} />
         </div>

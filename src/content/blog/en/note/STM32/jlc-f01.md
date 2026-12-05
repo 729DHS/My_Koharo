@@ -27,7 +27,7 @@ This experiment is a mandatory introduction to Embedded Real-Time Operating Syst
 ## 1. Prerequisites
 
 ### 1.1 What is a FreeRTOS Task?
-In a bare-metal program, we typically execute code sequentially within a dead loop `while(1)`. In an RTOS, the program is split into multiple independent "tasks". Each task appears to 独占 CPU, but the OS kernel (Scheduler) rapidly switches between tasks based on **priority** and **time slice**, achieving macroscopic "parallelism".
+In a bare-metal program, we typically execute code sequentially within a dead loop `while(1)`. In an RTOS, the program is split into multiple independent "tasks". Each task appears to occupy the CPU exclusively, but the OS kernel (Scheduler) rapidly switches between tasks based on **priority** and **time slice**, achieving macroscopic "parallelism".
 
 ### 1.2 Hardware Basics
 - **MCU**: STM32F407 (Cortex-M4)

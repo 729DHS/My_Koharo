@@ -69,7 +69,7 @@ One-click deployment with Vercel:
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-koharu&repository-name=astro-koharu)
 
-### Build Cache 说明
+### Build Cache Explanation
 
 The project commits `.cache/og-data.json` to the Git repository. This file caches the OG metadata (title, description, image, etc.) fetched by the link embedding feature. Committing to Git allows Vercel, Netlify and other platforms to reuse it directly during builds without refetching each time, significantly speeding up builds.
 
@@ -347,7 +347,7 @@ src/content/blog/
     └── vscode插件推荐.md
 ```
 
-### Frontmatter Field 说明
+### Frontmatter Field Explanation
 
 Each article needs a YAML frontmatter at the beginning:
 
@@ -440,7 +440,7 @@ categories:
   - [笔记, 前端, React]
 ```
 
-This creates a hierarchical relationship: 笔记 -> 前端 -> React
+This creates a hierarchical relationship: Notes -> Frontend -> React
 
 Corresponding URL: `/categories/note/front-end/react`
 
@@ -691,7 +691,7 @@ Features:
 - Series with `highlightOnHome: false` are not displayed on the homepage
 - All series articles are independent from regular article lists
 
-> 💡 **Design 说明: Separation of Concerns**
+> 💡 **Design Explanation: Separation of Concerns**
 >
 > The design goal of featuredSeries is **to separate high-output categories from the homepage**, preventing the homepage from being flooded by a single type of article. Applicable scenarios:
 >
@@ -1266,7 +1266,7 @@ data
   - `quadrant-*` - Quadrant analysis diagram
   - `relation-*` - Relation diagram
 
-**Data Field 说明:**
+**Data Field Explanation:**
 
 - `title` - Title (optional)
 - `desc` - Description text (optional)
@@ -1620,7 +1620,7 @@ Example effect:
 - site: 余弦の博客
   url: https://blog.cosine.ren
   owner: cos
-  desc: FE / ACG / 手工
+  desc: FE / ACG / Handcraft
   image: https://blog.cosine.ren/img/avatar.webp
   color: '#ed788b'
 - site: Example Blog
@@ -1914,16 +1914,16 @@ All content here will be encrypted...
 
 Encrypted articles display a full-screen unlock interface, and content is only viewable after entering the correct password. After unlocking, enhanced features like code highlighting, TOC navigation, Mermaid diagrams automatically reinitialize.
 
-**Security Model 说明:**
+**Security Model Explanation:**
 
 The encryption feature uses the **AES-256-GCM** algorithm, with the following security model:
 
 - **Build-time encryption**: Password is only used for encryption during `pnpm build`, the generated HTML **does not contain plaintext password**
 - **Client-side decryption**: Readers enter the password in the browser, decryption is done locally via Web Crypto API, password is not sent to any server
 - **Key derivation**: PBKDF2 (100,000 iterations) is used to derive encryption keys from passwords, increasing the cost of brute-force attacks
-- **Search exclusion**: Encrypted content automatically adds `data-pagefind-ignore`,不会被 Pagefind search index
+- **Search exclusion**: Encrypted content automatically adds `data-pagefind-ignore` and is not indexed by Pagefind
 
-> ⚠️ **Note**: The primary purpose of this encryption design is **to prevent search engines and crawlers from indexing encrypted content**, not to resist targeted attacks. Ciphertext and salt are embedded in the public HTML, theoretically 可被离线暴力破解. Please use strong passwords, and do not use for protecting highly sensitive information.
+> ⚠️ **Note**: The primary purpose of this encryption design is **to prevent search engines and crawlers from indexing encrypted content**, not to resist targeted attacks. Ciphertext and salt are embedded in the public HTML, theoretically vulnerable to offline brute-force. Please use strong passwords, and do not use for protecting highly sensitive information.
 
 **Encrypted Article Special Behavior:**
 
@@ -2429,7 +2429,7 @@ pnpm koharu update --rebase
 pnpm koharu update --dry-run
 ```
 
-**Option 说明:**
+**Option Explanation:**
 
 | Option | Description |
 | ------ | ----------- |
@@ -2503,7 +2503,7 @@ pnpm koharu update --rebase --dry-run # Preview rebase operation
 
 > **💡 For git-savvy users:** The CLI update command is a convenient wrapper around git operations. If you are familiar with git, it is recommended to directly use `git fetch upstream && git rebase upstream/main` for manual operations, giving you more precise control over the merge process.
 
-**Update Process 说明:**
+**Update Process Explanation:**
 
 1. **Check Git status** — Ensure workspace is clean (no uncommitted changes)
 2. **Backup current content** — Optional (clean/rebase mode forces backup)
@@ -2727,7 +2727,7 @@ comment:
     # turnstileKey: '' # Cloudflare Turnstile Key (optional)
 ```
 
-**Parameter 说明:**
+**Parameter Explanation:**
 
 | Parameter | Type | Default | Description |
 | --------- | ---- | ------- | ----------- |
@@ -2795,7 +2795,7 @@ comment:
     siteId: your-site-id # Site ID (required)
 ```
 
-**Parameter 说明:**
+**Parameter Explanation:**
 
 | Parameter | Type | Description |
 | -------- | ---- | ----------- |
@@ -2869,7 +2869,7 @@ comment:
     lang: zh-CN # Language
 ```
 
-**Parameter 说明:**
+**Parameter Explanation:**
 
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
@@ -2888,7 +2888,7 @@ comment:
 | `theme` | `string` | Fixed theme (not set then follows site theme) |
 | `loading` | `'lazy' \| 'eager'` | Loading method, default `'lazy'` |
 
-**Mapping Method 说明:**
+**Mapping Method Explanation:**
 
 - `pathname` (recommended): Use page path matching, such as `/post/my-article`
 - `url`: Use complete URL matching

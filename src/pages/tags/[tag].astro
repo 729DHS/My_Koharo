@@ -2,13 +2,13 @@
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
 import { CONTENT_PADDING } from '@constants/layout';
-import { seoConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
 import { getPostLastCategory, getPostSlug, getSortedPosts, normalizeTag, translateCategoryName } from '@lib/content';
 import { displayDate } from '@lib/date';
 import { encodeSlug } from '@lib/route';
 import { defaultLocale, getLocaleFromUrl, localizedPath, t } from '@/i18n';
+import { getSiteSeoTitle } from '@/i18n/site';
 
 export async function getStaticPaths() {
   const posts = await getSortedPosts(defaultLocale);
@@ -33,7 +33,7 @@ const allPosts = await getSortedPosts(locale);
 const posts = allPosts.filter((post) => post.data.tags?.some((tg) => normalizeTag(tg) === tag));
 ---
 
-<Layout title={`${t(locale, 'tag.postsWithTag', { name: tag })} | ${seoConfig.title}`} description={t(locale, 'tag.postsWithTag', { name: tag })}>
+<Layout title={`${t(locale, 'tag.postsWithTag', { name: tag })} | ${getSiteSeoTitle(locale)}`} description={t(locale, 'tag.postsWithTag', { name: tag })}>
   <TwoColumnLayout>
     <Cover slot="cover" title={t(locale, 'tag.postsWithTag', { name: tag })} />
     <HomeSider slot="sider" />

@@ -7,7 +7,7 @@ cover: /img/cover/1.webp
 tags:
   - This World is Both Cruel and Gentle
 categories:
-  - [notes]
+  - [笔记]
 sticky: false
 draft: false
 catalog: true

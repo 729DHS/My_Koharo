@@ -56,6 +56,9 @@ export const uiStrings = {
   'post.draft': '草稿',
   'post.pinned': '置顶',
   'post.noPostsFound': '暂无文章',
+  'post.readingProgress': '阅读进度',
+  'post.notIndexed': 'Google 未收录此页面？',
+  'post.requestIndexing': '在 Search Console 中请求编入索引',
 
   // ── Categories & Tags ───────────────────────────────────────
   'category.allCategories': '所有分类',
@@ -67,12 +70,17 @@ export const uiStrings = {
   'tag.totalTags': '共 {count} 个标签',
   'tag.all': '全部',
   'tag.postCount': '{count} 篇文章',
+  'tag.cloud': '词云',
 
   // ── Archives ────────────────────────────────────────────────
   'archives.title': '归档',
+  'archives.viewYear': '年视图',
+  'archives.viewMonth': '月视图',
+  'archives.viewDay': '日视图',
   'seo.archives.title': '文章归档 - 按时间线浏览全部博客',
   'seo.tags.title': '标签列表 - 浏览全部技术标签与话题',
   'archives.totalPosts': '共 {count} 篇',
+  'archives.postsCount': '{count} 篇',
 
   // ── Search ──────────────────────────────────────────────────
   'search.placeholder': '请输入关键词搜索',
@@ -147,6 +155,10 @@ export const uiStrings = {
   'image.counter': '{current} / {total}',
   'image.hintDesktop': '双击放大 · 滚轮/双指缩放',
   'image.hintMobile': '双击放大 · 双指缩放',
+  'image.fullscreen': '全屏查看',
+  'image.loadFailed': '图片加载失败',
+  'image.loadFailedAlt': '图片加载失败: {alt}',
+  'image.defaultAlt': '图片',
 
   // ── Media Controls ──────────────────────────────────────────
   'media.play': '播放',
@@ -230,6 +242,7 @@ export const uiStrings = {
   'quiz.optionFalse': '错误',
   'quiz.clickToReveal': '点击查看答案',
   'quiz.quizOptions': '{type}选项',
+  'quiz.optionLabel': '选项 {label}',
   'quiz.trueFalseCorrect': '回答正确！',
   'quiz.trueFalseIncorrect': '回答错误。该命题是{answer}的。',
 
@@ -337,6 +350,26 @@ export const uiStrings = {
   'bangumi.noItems': '暂无收藏',
   'bangumi.error': '加载失败，请稍后重试',
   'bangumi.retry': '重试',
+
+  // ── Music / BGM ─────────────────────────────────────────
+  'music.title': '歌单',
+  'music.description': '背景音乐控制台',
+  'bgm.empty': '当前未配置背景音乐歌单。',
+  'bgm.intro': '这里是背景音乐控制台。点击歌单会直接控制右下角背景音乐播放器。',
+  'bgm.playlistFallback': '歌单 {index}',
+  'bgm.sourceCount': '{count} 条来源',
+  'bgm.panelOpen': '背景音乐面板已打开，可直接播放。',
+  'bgm.panelHint': '点击上方歌单会自动打开右下角背景音乐面板。',
+
+  // ── Christmas ───────────────────────────────────────────
+  'christmas.enable': '开启圣诞模式',
+  'christmas.disable': '关闭圣诞模式',
+  'christmas.pullToOpen': '下拉开启',
+  'christmas.pullToClose': '下拉关闭',
+
+  // ── RSS ─────────────────────────────────────────────────
+  'rss.visitSite': '访问网站',
+  'rss.recentUpdates': '最近更新',
 
   // ── SEO ────────────────────────────────────────────
   'seo.home.description':

@@ -1,6 +1,6 @@
 ---
 title: STM32 Library Design Notes
-link: stm32-library-design-note
+link: stm32-library-design
 date: 2025-12-30 00:00:00
 description: STM32 driver library and abstraction layer design, handle encapsulation and conditional compilation practices.
 tags:

@@ -14,7 +14,7 @@ draft: true
 
 This is a draft article!
 
-## Draft Feature 说明
+## Draft Feature Explanation
 
 Setting `draft: true` marks an article as a draft:
 

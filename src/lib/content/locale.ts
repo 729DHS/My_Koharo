@@ -63,6 +63,18 @@ export function getPostSlug(post: BlogPost): string {
 }
 
 /**
+ * Normalize a slug for cross-locale matching.
+ *
+ * Translations must share the same `link` as their source post, but hand-written
+ * frontmatter drifts (case differences, `_` vs `-`). Comparing normalized slugs
+ * keeps a translation paired with its source instead of showing both on the
+ * translated listing.
+ */
+export function normalizeSlug(slug: string): string {
+  return slug.trim().toLowerCase().replace(/_/g, '-');
+}
+
+/**
  * Filter posts by locale with fallback support.
  *
  * - `locale = undefined` → return all posts (backward-compatible)
@@ -87,7 +99,7 @@ export function filterPostsByLocale(posts: BlogPost[], locale?: string): BlogPos
     const postLocale = getPostLocale(post);
     if (postLocale === locale) {
       translated.push(post);
-      translatedSlugs.add(getPostSlug(post));
+      translatedSlugs.add(normalizeSlug(getPostSlug(post)));
     } else if (postLocale === defaultLocale) {
       defaultPosts.push(post);
     }
@@ -95,7 +107,7 @@ export function filterPostsByLocale(posts: BlogPost[], locale?: string): BlogPos
   }
 
   // Add default-locale posts that have no translation as fallback
-  const fallback = defaultPosts.filter((post) => !translatedSlugs.has(getPostSlug(post)));
+  const fallback = defaultPosts.filter((post) => !translatedSlugs.has(normalizeSlug(getPostSlug(post))));
 
   // Merge and re-sort by date (newest first) to maintain consistent ordering
   const merged = [...translated, ...fallback];

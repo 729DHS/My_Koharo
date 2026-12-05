@@ -17,7 +17,7 @@ interface CollapsibleTagsProps {
 export function CollapsibleTags({ tags, locale }: CollapsibleTagsProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const contentId = useId();
-  const { t } = useTranslation();
+  const { t } = useTranslation(locale);
 
   if (tags.length === 0) return null;
 

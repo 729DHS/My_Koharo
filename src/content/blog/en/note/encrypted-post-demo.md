@@ -4,7 +4,7 @@ date: 2026-02-17
 password: demo
 description: "This is a demo article showcasing the encryption feature"
 categories:
-  - note
+  - 笔记
 tags:
   - encryption
   - test

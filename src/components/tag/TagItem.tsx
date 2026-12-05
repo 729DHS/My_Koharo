@@ -17,7 +17,7 @@ interface TagItemProps {
 }
 
 export function TagItem({ tag, count, colorIndex, locale }: TagItemProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(locale);
   return (
     <a
       href={localizedPath(buildTagPath(tag), locale)}

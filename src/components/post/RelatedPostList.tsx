@@ -1,4 +1,5 @@
 import { useTranslation } from '@hooks/useTranslation';
+import { translateCategoryName } from '@lib/content/category-name';
 import { encodeSlug } from '@lib/route';
 import { localizedPath } from '@/i18n';
 import { cn, shuffleArray } from '@/lib/utils';
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export default function RelatedPostList({ posts, fallbackPool, fallbackCount, startIndex = 6, locale }: Props) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(locale);
   const hasRelatedPosts = posts.length > 0;
 
   // Shuffle fallback posts on client-side for fresh randomization
@@ -39,7 +40,9 @@ export default function RelatedPostList({ posts, fallbackPool, fallbackCount, st
           >
             <span className="shrink-0 font-mono text-foreground/30">{index + (hasRelatedPosts ? 1 : startIndex)}</span>
             <div className="flex min-w-0 flex-col gap-0.5">
-              {post.categoryName && <div className="truncate text-foreground/50 text-xs">{post.categoryName}</div>}
+              {post.categoryName && (
+                <div className="truncate text-foreground/50 text-xs">{translateCategoryName(post.categoryName, locale)}</div>
+              )}
               <div className="line-clamp-2 text-foreground/80 transition-colors group-hover:text-primary">{post.title}</div>
             </div>
           </a>

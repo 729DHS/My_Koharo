@@ -57,6 +57,9 @@ export const uiStrings: UIStrings = {
   'post.draft': 'Draft',
   'post.pinned': 'Pinned',
   'post.noPostsFound': 'No posts found',
+  'post.readingProgress': 'Reading progress',
+  'post.notIndexed': 'Not indexed by Google yet?',
+  'post.requestIndexing': 'Request indexing in Search Console',
 
   // ── Categories & Tags ───────────────────────────────────────
   'category.allCategories': 'All Categories',
@@ -68,12 +71,17 @@ export const uiStrings: UIStrings = {
   'tag.totalTags': '{count} tags',
   'tag.all': 'All',
   'tag.postCount': '{count} posts',
+  'tag.cloud': 'Tag Cloud',
 
   // ── Archives ────────────────────────────────────────────────
   'archives.title': 'Archives',
+  'archives.viewYear': 'Year view',
+  'archives.viewMonth': 'Month view',
+  'archives.viewDay': 'Day view',
   'seo.archives.title': 'Article Archives - Browse All Blog Posts by Date',
   'seo.tags.title': 'Tag Directory - Browse All Technical Tags and Topics',
   'archives.totalPosts': '{count} posts',
+  'archives.postsCount': '{count} posts',
 
   // ── Search ──────────────────────────────────────────────────
   'search.placeholder': 'Search by keyword',
@@ -148,6 +156,10 @@ export const uiStrings: UIStrings = {
   'image.counter': '{current} / {total}',
   'image.hintDesktop': 'Double-click to zoom · Scroll/pinch to scale',
   'image.hintMobile': 'Double-tap to zoom · Pinch to scale',
+  'image.fullscreen': 'Full screen',
+  'image.loadFailed': 'Image failed to load',
+  'image.loadFailedAlt': 'Image failed to load: {alt}',
+  'image.defaultAlt': 'Image',
 
   // ── Media Controls ──────────────────────────────────────────
   'media.play': 'Play',
@@ -231,6 +243,7 @@ export const uiStrings: UIStrings = {
   'quiz.optionFalse': 'False',
   'quiz.clickToReveal': 'Click to reveal answer',
   'quiz.quizOptions': '{type} options',
+  'quiz.optionLabel': 'Option {label}',
   'quiz.trueFalseCorrect': 'Correct!',
   'quiz.trueFalseIncorrect': 'Incorrect. The statement is {answer}.',
 
@@ -338,6 +351,26 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'No collections',
   'bangumi.error': 'Failed to load, please try again',
   'bangumi.retry': 'Retry',
+
+  // ── Music / BGM ─────────────────────────────────────────
+  'music.title': 'Music',
+  'music.description': 'Background music console',
+  'bgm.empty': 'No background music playlist is configured.',
+  'bgm.intro': 'This is the background music console. Clicking a playlist drives the player in the bottom-right corner.',
+  'bgm.playlistFallback': 'Playlist {index}',
+  'bgm.sourceCount': '{count} sources',
+  'bgm.panelOpen': 'The background music panel is open and ready to play.',
+  'bgm.panelHint': 'Clicking a playlist above opens the background music panel in the bottom-right corner.',
+
+  // ── Christmas ───────────────────────────────────────────
+  'christmas.enable': 'Enable Christmas mode',
+  'christmas.disable': 'Disable Christmas mode',
+  'christmas.pullToOpen': 'Pull down to open',
+  'christmas.pullToClose': 'Pull down to close',
+
+  // ── RSS ─────────────────────────────────────────────────
+  'rss.visitSite': 'Visit site',
+  'rss.recentUpdates': 'Recent updates',
 
   // ── SEO ────────────────────────────────────────────
   'seo.home.description':

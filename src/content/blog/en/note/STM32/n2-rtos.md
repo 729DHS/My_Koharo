@@ -220,7 +220,7 @@ Summary: RTOS "Pitfall Avoidance Guide"
 - Disable interrupt method: Short critical sections can be wrapped with `__disable_irq()` / `__enable_irq()`, or FreeRTOS's `taskENTER_CRITICAL`/`taskEXIT_CRITICAL`; note that critical sections should be as short as possible.
 - Spinlock atomic instructions: Cortex-M3+ supports `LDREX`/`STREX` to form atomic operations. CMSIS provides wrappers:
     - `__LDREXW` / `__STREXW`: 32-bit exclusive read/write, used for custom lock-free structures.
-    - `__CLREX`: Clear exclusive tag to avoid accidental 占有.
+    - `__CLREX`: Clear exclusive tag to avoid accidental occupation.
 - Memory barriers:
     - `__DMB()`: Data memory barrier, ensures memory access order (typically used before and after shared variable flags).
     - `__DSB()`: Data synchronization barrier, ensures previous memory accesses complete before continuing; commonly seen after peripheral register configuration.

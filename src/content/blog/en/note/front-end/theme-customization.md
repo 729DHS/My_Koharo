@@ -16,12 +16,12 @@ cover: /img/cover/3.webp
 
 This article introduces how to customize the appearance and styles of astro-koharu.
 
-## Nested Category 说明
+## Nested Category Explanation
 
-This article uses a nested category `[笔记, 前端]`, which creates a hierarchical relationship:
+This article uses a nested category `[Notes, Frontend]`, which creates a hierarchical relationship:
 
 - URL: `/categories/note/front-end`
-- Breadcrumb: 笔记 -> 前端
+- Breadcrumb: Notes -> Frontend
 
 Configure it in the frontmatter like this:
 

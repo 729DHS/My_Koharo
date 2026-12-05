@@ -2,6 +2,7 @@ import { friendsIntro } from '@constants/friends-config';
 import { useTranslation } from '@hooks/useTranslation';
 import { useClipboard } from 'foxact/use-clipboard';
 import { useCallback, useState } from 'react';
+import { getFriendsIntroField } from '@/i18n/site';
 import SakuraSVG from '../svg/SakuraSvg';
 
 interface FormData {
@@ -14,7 +15,7 @@ interface FormData {
 }
 
 export default function FriendRequestForm() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [formData, setFormData] = useState<FormData>({
     site: '',
     owner: '',
@@ -66,7 +67,9 @@ color: "${formData.color || '#ffc0cb'}"`;
                 <SakuraSVG className="size-6 animate-spin text-[#FFC0CB] duration-10000" />
                 {t('friends.applyTitle')}
               </h2>
-              <p className="font-medium text-gray-500 text-sm dark:text-gray-400">{friendsIntro.applyDesc}</p>
+              <p className="font-medium text-gray-500 text-sm dark:text-gray-400">
+                {getFriendsIntroField(locale, 'applyDesc', friendsIntro.applyDesc)}
+              </p>
             </div>
 
             <div className="space-y-4">

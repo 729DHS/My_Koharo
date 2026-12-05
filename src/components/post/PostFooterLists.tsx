@@ -1,4 +1,5 @@
 import { useTranslation } from '@hooks/useTranslation';
+import { translateCategoryName } from '@lib/content/category-name';
 import { encodeSlug } from '@lib/route';
 import { cn, shuffleArray } from '@lib/utils';
 import { useMemo } from 'react';
@@ -18,7 +19,7 @@ interface Props {
  * Ensures no duplicate posts between left (random) and right (related/fallback) sides
  */
 export default function PostFooterLists({ allPosts, relatedPosts, leftCount, rightCount, locale }: Props) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(locale);
   const { leftPosts, rightPosts, hasRelatedPosts } = useMemo(() => {
     const hasRelated = relatedPosts.length > 0;
 
@@ -53,7 +54,9 @@ export default function PostFooterLists({ allPosts, relatedPosts, leftCount, rig
             >
               <span className="shrink-0 font-mono text-foreground/30">{index + 1}</span>
               <div className="flex min-w-0 flex-col gap-0.5">
-                {post.categoryName && <div className="truncate text-foreground/50 text-xs">{post.categoryName}</div>}
+                {post.categoryName && (
+                  <div className="truncate text-foreground/50 text-xs">{translateCategoryName(post.categoryName, locale)}</div>
+                )}
                 <div className="line-clamp-2 text-foreground/80 transition-colors group-hover:text-primary">{post.title}</div>
               </div>
             </a>
@@ -74,7 +77,11 @@ export default function PostFooterLists({ allPosts, relatedPosts, leftCount, rig
               >
                 <span className="shrink-0 font-mono text-foreground/30">{index + (hasRelatedPosts ? 1 : leftCount + 1)}</span>
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  {post.categoryName && <div className="truncate text-foreground/50 text-xs">{post.categoryName}</div>}
+                  {post.categoryName && (
+                    <div className="truncate text-foreground/50 text-xs">
+                      {translateCategoryName(post.categoryName, locale)}
+                    </div>
+                  )}
                   <div className="line-clamp-2 text-foreground/80 transition-colors group-hover:text-primary">{post.title}</div>
                 </div>
               </a>

@@ -339,7 +339,7 @@ $$
 - site: 余弦の博客
   url: https://blog.cosine.ren
   owner: cos
-  desc: FE / ACG / 手工
+  desc: FE / ACG / Handcraft
   image: https://blog.cosine.ren/img/avatar.webp
   color: '#ed788b'
 - site: Example Blog
@@ -355,7 +355,7 @@ $$
 - site: 余弦の博客
   url: https://blog.cosine.ren
   owner: cos
-  desc: FE / ACG / 手工
+  desc: FE / ACG / Handcraft
   image: https://blog.cosine.ren/img/avatar.webp
   color: '#ed788b'
 - site: Example Blog

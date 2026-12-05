@@ -39,3 +39,23 @@ export function getContentFeaturedCategoryField(locale: string, link: string, fi
   if (!cat) return undefined;
   return cat[field as keyof typeof cat];
 }
+
+/**
+ * Look up a localized site-level string (e.g. site title / description).
+ * Returns undefined if the locale does not override the value.
+ */
+export function getContentSiteField(locale: string, field: string): string | undefined {
+  const site = config[locale]?.site;
+  if (!site) return undefined;
+  return site[field as keyof typeof site];
+}
+
+/**
+ * Look up a localized friends-page intro field.
+ * Returns undefined if the locale does not override the value.
+ */
+export function getContentFriendsIntroField(locale: string, field: string): string | undefined {
+  const intro = config[locale]?.friends?.intro;
+  if (!intro) return undefined;
+  return intro[field as keyof typeof intro];
+}

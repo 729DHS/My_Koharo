@@ -27,6 +27,7 @@ import { Icon } from 'astro-icon/components';
 import { Comment } from '@/components/comment';
 import EditButton from '@/components/EditButton';
 import { defaultLocale, getLocaleFromUrl, getLocaleLabel, localizedPath, t } from '@/i18n';
+import { getSiteTitle } from '@/i18n/site';
 import { extractTextFromMarkdown } from '@/lib/sanitize';
 
 export async function getStaticPaths() {
@@ -147,7 +148,7 @@ if (post.data.description) {
 ---
 
 <Layout
-  title={`${post.data.title}${categoryStr} | ${siteConfig.title}`}
+  title={`${post.data.title}${categoryStr} | ${getSiteTitle(locale)}`}
   description={finalDescription}
   siderType={HomeSiderType.POST}
   post={post}
@@ -198,20 +199,20 @@ if (post.data.description) {
       <div class="flex items-center gap-2 rounded-lg border border-blue-500/20 bg-blue-500/5 px-4 py-2 text-xs text-blue-600 dark:text-blue-400">
         <Icon name="ri:google-fill" class="h-3.5 w-3.5 shrink-0" />
         <span>
-          Google 未收录此页面？
+          {t(locale, 'post.notIndexed')}
           <a
             href={`https://search.google.com/search-console/inspect?resource_id=sc%3A729dhs.site`}
             target="_blank"
             rel="noopener noreferrer"
             class="underline underline-offset-2 hover:text-blue-800 dark:hover:text-blue-300"
           >
-            在 Search Console 中请求编入索引
+            {t(locale, 'post.requestIndexing')}
           </a>
         </span>
       </div>
       {
         !post.data.password && summaryText && summarySource && (
-          <SummaryPanel client:visible summary={summaryText} source={summarySource} className="mt-2" />
+          <SummaryPanel client:visible summary={summaryText} source={summarySource} className="mt-2" locale={locale} />
         )
       }
       <article class="prose md:prose-sm dark:prose-invert">

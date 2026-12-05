@@ -69,7 +69,7 @@ const nextPost = adjacentPosts.nextPost ? toPostRef(adjacentPosts.nextPost) : nu
     </div>
   </sider-content>
 
-  <!-- 内联脚本：在 DOM 解析后立即隐藏不需要的内容，避免闪烁 -->
+  <!-- Inline script: hide unused slots right after DOM parsing to avoid flickering -->
   <script is:inline data-astro-rerun>
     (function () {
       const container = document.querySelector('sider-content');

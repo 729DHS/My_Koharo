@@ -1,6 +1,6 @@
 ---
 title: 嘉立创筑基派FreeRTOS编码器+PWM+LED
-link: jlc-freertos-endoer-led-demo
+link: jlc-freertos-encoder-led-demo
 date: 2026-04-02 22:48:50
 description: 嘉立创筑基派FreeRTOS,使用编码器以及LED,使用筑基板自带PB8 LED,EC11编码器
 tags:

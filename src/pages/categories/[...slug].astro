@@ -2,11 +2,11 @@
 import CategoryPostList from '@components/category/CategoryPostList.astro';
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
-import { seoConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
 import { getCategoryByLink, getCategoryLinks, getCategoryList, translateCategoryName } from '@lib/content';
 import { defaultLocale, getLocaleFromUrl, t } from '@/i18n';
+import { getSiteSeoTitle } from '@/i18n/site';
 
 export async function getStaticPaths() {
   const { categories } = await getCategoryList(defaultLocale);
@@ -38,7 +38,7 @@ const pageDescription = category
   : t(locale, 'seo.categoryIndex.description');
 ---
 
-<Layout title={`${t(locale, 'category.postsInCategory', { name: translateCategoryName(category?.name ?? '', locale) })} | ${seoConfig.title}`} description={pageDescription}>
+<Layout title={`${t(locale, 'category.postsInCategory', { name: translateCategoryName(category?.name ?? '', locale) })} | ${getSiteSeoTitle(locale)}`} description={pageDescription}>
   <TwoColumnLayout>
     <Cover slot="cover" title={t(locale, 'category.postsInCategory', { name: translateCategoryName(category?.name ?? '', locale) })} />
     <HomeSider slot="sider" />

@@ -1,6 +1,6 @@
 ---
 title: STM32 Library Design Notes 2
-link: stm32-library-design2-note
+link: stm32-library-design2
 date: 2026-05-14 00:05:13
 description: STM32 driver library object-oriented programming design, the evolution from hardcoding to polymorphism.
 tags:

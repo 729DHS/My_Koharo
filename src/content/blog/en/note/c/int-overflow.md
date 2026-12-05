@@ -1,6 +1,6 @@
 ---
 title: Integer Overflow
-link: int-overflow
+link: int_overflow
 date: 2026-04-02 21:02:17
 description: Integer overflow is a common programming error, especially prevalent in resource-constrained embedded scenarios. This article discusses solutions.
 tags:
