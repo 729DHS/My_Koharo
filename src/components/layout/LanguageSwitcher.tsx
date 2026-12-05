@@ -11,6 +11,7 @@
 
 import Popover from '@components/ui/popover';
 import { Icon } from '@iconify/react';
+import { persistLocaleChoice } from '@lib/i18n/persist';
 import { cn } from '@lib/utils';
 import { memo, useCallback, useSyncExternalStore } from 'react';
 import { getAlternateUrl, getLocaleFromUrl, localeEntries } from '@/i18n';
@@ -27,15 +28,6 @@ function getPathname() {
 
 function getServerPathname() {
   return '/';
-}
-
-/** Persist an explicit locale choice so the auto-detect script stops overriding it. */
-function persistLocaleChoice(locale: string) {
-  try {
-    localStorage.setItem('locale', locale);
-  } catch {
-    // localStorage unavailable (private mode) — ignore
-  }
 }
 
 interface LanguageSwitcherProps {

@@ -52,6 +52,7 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
                       ? 'bg-gradient-shoka-button font-medium text-white'
                       : 'text-white/70 hover:bg-white/10 hover:text-white',
                   ]}
+                  data-locale-switch={entry.code}
                   aria-current={isActive ? 'true' : undefined}
                 >
                   {entry.label}
@@ -68,6 +69,7 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
 
 <script>
   import { $isDrawerOpen, closeDrawer } from '@store/modal';
+  import { persistLocaleChoice } from '@lib/i18n/persist';
 
   interface DrawerElements {
     drawer: HTMLElement | null;
@@ -123,6 +125,7 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
       this.elements.closeBtn?.addEventListener('click', this.handleClose);
       this.elements.overlay?.addEventListener('click', this.handleClose);
       this.elements.drawer?.addEventListener('click', this.handleDrawerClick);
+      this.elements.drawer?.addEventListener('click', this.handleLocaleSwitch);
     }
 
     /**
@@ -155,6 +158,25 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
       }
     };
 
+    /**
+     * Record the locale the user picked.
+     *
+     * The auto-switch script in `Layout.astro` re-reads `localStorage.locale`
+     * on every load and honours it, so an explicit choice has to be stored
+     * before the navigation happens — otherwise the next visit snaps back to
+     * the previously stored locale.
+     */
+    private handleLocaleSwitch = (e: MouseEvent): void => {
+      const target = e.target as HTMLElement | null;
+      const link = target?.closest<HTMLAnchorElement>('[data-locale-switch]');
+      if (!link) return;
+
+      const locale = link.dataset.localeSwitch;
+      if (locale) {
+        persistLocaleChoice(locale);
+      }
+    };
+
     private open(): void {
       const { drawer, overlay, closeBtn } = this.elements;
       if (!drawer || !overlay) return;
@@ -180,6 +202,7 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
       this.elements.closeBtn?.removeEventListener('click', this.handleClose);
       this.elements.overlay?.removeEventListener('click', this.handleClose);
       this.elements.drawer?.removeEventListener('click', this.handleDrawerClick);
+      this.elements.drawer?.removeEventListener('click', this.handleLocaleSwitch);
 
       // Unsubscribe from nanostore
       if (this.unsubscribe) {
