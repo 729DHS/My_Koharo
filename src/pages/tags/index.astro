@@ -1,7 +1,7 @@
 ---
 import HomeSider from '@components/layout/HomeSider.astro';
+import { CollapsibleTags } from '@components/tag/CollapsibleTags';
 import TagCloud from '@components/tag/TagCloud.astro';
-import { TagItem } from '@components/tag/TagItem';
 import Cover from '@components/ui/cover/Cover.astro';
 import { CONTENT_PADDING } from '@constants/layout';
 import Layout from '@layouts/Layout.astro';
@@ -28,9 +28,7 @@ const sortedTags = Object.entries(tags)
         <span class="text-muted-foreground text-lg md:text-base"> / </span>
         {t(locale, 'tag.totalTags', { count: sortedTags.length })}
       </h2>
-      <div class="flex flex-wrap gap-3 px-4 md:px-0">
-        {sortedTags.map((props) => <TagItem {...props} locale={locale} />)}
-      </div>
+      <CollapsibleTags tags={sortedTags} locale={locale} client:visible />
       <div class="mx-4 mt-7 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent shadow-[0_8px_18px_rgba(0,0,0,0.22)] md:mx-0" />
       <TagCloud tags={sortedTags} locale={locale} heading={t(locale, 'tag.cloud')} />
     </div>

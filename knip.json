@@ -5,5 +5,12 @@
     "type": true
   },
   "tags": ["-lintignore"],
-  "ignore": ["public/**"]
+  "ignore": ["public/**"],
+  "ignoreDependencies": ["@iconify-json/fa6-regular", "@iconify-json/fa6-solid", "@iconify-json/gg", "@iconify-json/ri"],
+  "workspaces": {
+    "cms": {
+      "entry": ["server.ts", "vite.config.ts", "src/main.tsx", "src/App.tsx"],
+      "project": ["src/**/*.{ts,tsx}", "server.ts", "vite.config.ts"]
+    }
+  }
 }

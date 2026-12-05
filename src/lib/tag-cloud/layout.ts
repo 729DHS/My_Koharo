@@ -36,9 +36,6 @@ const GAP_PADDING = 4;
 /** Minimum breathing room between two labels, in pixels. */
 const LABEL_PADDING = 4;
 
-/** Distance between successive spiral rings, in pixels. */
-const RING_STEP = 6;
-
 /**
  * Fraction of the container's half-height that the outermost ring reaches.
  *

@@ -14,8 +14,13 @@ interface FormData {
   color: string;
 }
 
-export default function FriendRequestForm() {
-  const { t, locale } = useTranslation();
+interface FriendRequestFormProps {
+  /** Page locale, passed explicitly so SSR renders the right language. */
+  locale?: string;
+}
+
+export default function FriendRequestForm({ locale: localeOverride }: FriendRequestFormProps = {}) {
+  const { t, locale } = useTranslation(localeOverride);
   const [formData, setFormData] = useState<FormData>({
     site: '',
     owner: '',
