@@ -1,21 +1,11 @@
-/**
- * RSS feed XSL stylesheet renderer
- *
- * Produces a locale-aware XSL stylesheet for the RSS preview page.
- * One static file is generated per locale (`/rss/feed.xsl`, `/rss/feed.en.xsl`, …)
- * because static hosts ignore query strings when serving files.
- */
-
 import { siteConfig, socialConfig } from '@constants/site-config';
+import type { APIContext } from 'astro';
 import { capitalize } from 'es-toolkit';
-import { t } from '@/i18n';
-import { getSiteDescription, getSiteTitle } from '@/i18n/site';
 
 // Convert icon format: ri:github-fill -> ri-github-fill (Remix Icon CDN uses dash)
 const toRemixIconClass = (icon: string) => icon.replace(':', '-');
 
-/** Render the RSS preview stylesheet for the given locale. */
-export function renderFeedXsl(locale: string): string {
+export async function GET(_context: APIContext) {
   const socialLinks = Object.entries(socialConfig)
     .map(
       ([key, config]) =>
@@ -25,13 +15,13 @@ export function renderFeedXsl(locale: string): string {
     )
     .join('\n                                                    ');
 
-  return `<?xml version="1.0" encoding="utf-8"?>
+  const xsl = `<?xml version="1.0" encoding="utf-8"?>
 <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"
     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
     <xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes" />
     <xsl:template match="/">
-        <html xmlns="http://www.w3.org/1999/xhtml" lang="${locale === 'en' ? 'en' : 'zh-CN'}">
+        <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
             <head>
                 <title><xsl:value-of select="/rss/channel/title" /> - RSS Feed</title>
                 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -64,12 +54,12 @@ export function renderFeedXsl(locale: string): string {
                             </div>
 
                             <div class="profile-info">
-                                <h1 class="site-title">${getSiteTitle(locale)}</h1>
+                                <h1 class="site-title">${siteConfig.title}</h1>
                                 <p class="site-subtitle">${siteConfig.subtitle}</p>
-                                <p class="site-bio">${getSiteDescription(locale)}</p>
+                                <p class="site-bio">${siteConfig.description}</p>
 
                                 <div class="social-links">
-                                    ${socialLinks}
+                                                    ${socialLinks}
                                 </div>
                             </div>
 
@@ -80,7 +70,7 @@ export function renderFeedXsl(locale: string): string {
                                     <xsl:attribute name="href">
                                         <xsl:value-of select="/rss/channel/link" />
                                     </xsl:attribute>
-    ${t(locale, 'rss.visitSite')} <i class="ri-arrow-right-line"></i>
+    访问网站 <i class="ri-arrow-right-line"></i>
                                 </a>
                             </div>
                         </div>
@@ -88,7 +78,7 @@ export function renderFeedXsl(locale: string): string {
 
                     <main class="feed-content">
                         <div class="content-header">
-                            <h2><i class="ri-sparkling-fill"></i> ${t(locale, 'rss.recentUpdates')}</h2>
+                            <h2><i class="ri-sparkling-fill"></i> 最近更新</h2>
                             <p class="feed-desc">
                                 <xsl:value-of select="/rss/channel/description" />
                             </p>
@@ -143,7 +133,7 @@ export function renderFeedXsl(locale: string): string {
                                             <xsl:attribute name="href">
                                                 <xsl:value-of select="link" />
                                             </xsl:attribute>
-    ${t(locale, 'post.readMore')} <i class="ri-arrow-right-s-line"></i>
+    阅读全文 <i class="ri-arrow-right-s-line"></i>
                                         </a>
                                     </div>
                                 </article>
@@ -163,4 +153,10 @@ export function renderFeedXsl(locale: string): string {
     </xsl:template>
 </xsl:stylesheet>
 `;
+
+  return new Response(xsl, {
+    headers: {
+      'Content-Type': 'application/xslt+xml; charset=utf-8',
+    },
+  });
 }

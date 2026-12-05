@@ -1,11 +1,11 @@
 import rss from '@astrojs/rss';
+import { siteConfig } from '@constants/site-config';
 import { getCategoryArr, getPostSlug, getSortedPosts } from '@lib/content';
 import { encodeSlug } from '@lib/route';
 import { buildRssItemFields } from '@lib/rss-utils';
 import type { APIContext } from 'astro';
 import type { BlogPost } from 'types/blog';
 import { defaultLocale, getHtmlLang, localeList, localizedPath } from '@/i18n';
-import { getSiteDescription, getSiteTitle } from '@/i18n/site';
 
 export function getStaticPaths() {
   return localeList.filter((l) => l !== defaultLocale).map((lang) => ({ params: { lang } }));
@@ -21,12 +21,12 @@ export async function GET(context: APIContext) {
   }
 
   const response = await rss({
-    title: getSiteTitle(lang),
-    description: getSiteDescription(lang),
+    title: siteConfig.title,
+    description: siteConfig.subtitle || 'No description',
     site,
     trailingSlash: false,
     customData: `<language>${getHtmlLang(lang)}</language>`,
-    stylesheet: `/rss/feed.${lang}.xsl`,
+    stylesheet: '/rss/feed.xsl',
     items: posts.slice(0, 20).map((post: BlogPost) => {
       const categoryArr = getCategoryArr(post.data.categories?.[0]);
       const categories = [
