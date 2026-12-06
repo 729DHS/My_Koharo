@@ -21,7 +21,7 @@ Each leg of a wheel-legged robot needs both **wheel rolling** and **leg obstacle
 
 Compared to traditional belt drive or gear drive solutions, this all-linkage mechanism has advantages of **zero backlash, high structural stiffness, no wearing parts**, making it especially suitable for wheel-legged robot applications requiring high-precision end-effector position control.
 
-![Wheel-leg physical photo](/img/Note/Kinematics/p2.png)
+![Wheel-leg physical photo](/img/Note/Kinematics/p2.webp)
 ![Simulation diagram](/img/Note/Kinematics/p1.png)
 
 ```mermaid

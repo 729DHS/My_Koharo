@@ -46,7 +46,7 @@ I attempted the XSPI approach but got nowhere. Problems kept piling up — flash
 
 LRUN (Load and Run) uses FSBL + Application working together. FSBL initializes the system and copies the Application code to SRAM. My understanding: the PC pointer is transferred to Application just before entering the infinite loop. So the **infinite loop never executes**. I placed the LED blink before the infinite loop, before entering Application.
 
-![FSBL Flow](/img/Note/STM32/NucleoN657_1_1.png)
+![FSBL Flow](/img/Note/STM32/NucleoN657_1_1.webp)
 
 Then things went smoothly — compile and flash. After compilation, sign the binaries, then flash each one separately. Theoretically you should flash FSBL first, then Application. But in practice, the onboard program should already be in LRUN mode, so flashing either one works fine. It's just a matter of FSBL pointers — Application is its own program, no real difference.
 

@@ -46,7 +46,7 @@ XIP 模式意思就是 Execute In Place，直接在外部 Nor Flash 里面进行
 
 LRUN 模式就是 Load and Run，它是通过 FSBL 以及 Application 进行配合。FSBL 进行初始化，并把 Application 的代码转移到 SRAM。我的理解是，把 PC 指针最后在进入死循环之前就转移到了 Application。所以需要注意的是，**死循环是不会执行的**。我把亮灯放到了死循环之前，进入 Application 之前。
 
-![alt text](/img/Note/STM32/NucleoN657_1_1.png)
+![alt text](/img/Note/STM32/NucleoN657_1_1.webp)
 
 然后倒是挺顺利的，直接编译烧录。编译完之后给它加签名，加签名之后直接各自烧录就可以了。理论上来说应该是先去烧录 FSBL，再去烧录 Application 的。不过实际上它板载的程序应该是 LRUN 模式，所以不管烧哪个进行替换其实都完全可以的。因为这只不过是 FSBL 的指针问题，Application 是各自的程序，其实没有什么区别。
 
