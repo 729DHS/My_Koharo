@@ -34,7 +34,7 @@ You can provide [feedback](https://cos.featurebase.app/) and check the Roadmap h
 
 ## Deployment
 
-Supports automatic deployment on mainstream platforms including **Vercel** and **Netlify**. The adapter is automatically selected based on the environment; unrecognized platforms fall back to the Node.js adapter (suitable for Docker or self-hosting).
+A fully static site with no server runtime. The build output goes to `dist/`, ready to deploy on mainstream platforms including **Vercel** and **Netlify**, or self-hosted via Docker + Nginx.
 
 ### One-Click Deploy
 
