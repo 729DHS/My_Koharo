@@ -57,7 +57,8 @@ const DropdownNavComponent = ({ item, currentPath, className, locale = defaultLo
       <button
         type="button"
         className={cn(
-          'inline-flex h-10 items-center px-4 py-2 text-base tracking-wider',
+          'inline-flex h-10 items-center px-3 py-2 text-base tracking-wider',
+          'mr-1.5',
           'relative after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:w-0',
           'after:-translate-x-1/2 after:bg-white after:transition-all after:duration-300 after:content-[""]',
           className,
@@ -70,7 +71,7 @@ const DropdownNavComponent = ({ item, currentPath, className, locale = defaultLo
         {name}
         <Icon
           icon="ri:arrow-drop-down-fill"
-          className={cn('absolute -right-1.5 size-6 transition-transform duration-300', {
+          className={cn('ml-1 size-5 shrink-0 transition-transform duration-300', {
             'rotate-180': isOpen,
           })}
         />
