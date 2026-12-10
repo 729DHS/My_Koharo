@@ -1,5 +1,5 @@
 ---
-title: "STM32 SimpleFOC Position Servo: From Zero to Stable, Full Record of 2 Hard Bug Fixes"
+title: "STM32 SimpleFOC Position Servo Debugging"
 link: stm32-simplefoc-debug-journal
 catalog: true
 date: 2026-06-01 10:30:00

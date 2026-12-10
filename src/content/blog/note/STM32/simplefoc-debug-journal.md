@@ -1,5 +1,5 @@
 ---
-title: STM32 SimpleFOC 位置伺服：从零到稳，2个Hard Bug的排查与修复全记录
+title: STM32 SimpleFOC 位置伺服调试
 link: stm32-simplefoc-debug-journal
 catalog: true
 date: 2026-06-01 10:30:00
