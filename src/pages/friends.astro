@@ -1,5 +1,4 @@
 ---
-import FriendRequestForm from '@components/friends/FriendRequestForm';
 import FriendSelfInfo from '@components/friends/FriendSelfInfo';
 import FriendsGrid from '@components/friends/FriendsGrid';
 import HomeSider from '@components/layout/HomeSider.astro';
@@ -7,7 +6,6 @@ import Cover from '@components/ui/cover/Cover.astro';
 import { CONTENT_PADDING } from '@constants/layout';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
-import { Comment } from '@/components/comment';
 import { getLocaleFromUrl, t } from '@/i18n';
 import { getSiteSeoTitle } from '@/i18n/site';
 
@@ -28,12 +26,6 @@ const description = t(locale, 'friends.title');
       </div>
       <div class="mb-4">
         <FriendSelfInfo client:load locale={locale} />
-      </div>
-      <div class="mb-4">
-        <FriendRequestForm client:load locale={locale} />
-      </div>
-      <div class="mb-4">
-        <Comment />
       </div>
     </div>
   </TwoColumnLayout>
