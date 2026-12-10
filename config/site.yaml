@@ -282,6 +282,14 @@ friends:
       color: '#4bb3fd'
       tags: [blog]
       rss: https://blog.nw177.cn/rss.xml
+    - site: 余弦の博客
+      url: https://blog.cosine.ren/
+      owner: cosine
+      desc: astro-koharu 主题模板作者。FE / ACG / 手工 / 深色模式强迫症 / INFP
+      image: https://blog.cosine.ren/img/avatar.webp
+      color: '#7c9cf5'
+      tags: [blog]
+      rss: https://blog.cosine.ren/rss.xml
     # - site: 示例博客 A
     #   url: https://example-a.com
     #   owner: Alice
