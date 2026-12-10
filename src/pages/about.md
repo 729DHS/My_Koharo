@@ -16,7 +16,7 @@ description: "关于 729DHS — 河北工业大学测控技术与仪器专业本
 
 ## 基本信息
 
-- **邮箱**: guo_114@outlook.com
+- **邮箱**: X_729dhs@qq.com
 - **GitHub**: [github.com/729DHS](https://github.com/729DHS)
 - **个人网站**: [729dhs.site](https://www.729dhs.site/)
 

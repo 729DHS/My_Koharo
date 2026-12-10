@@ -15,7 +15,7 @@ My main interests are **embedded systems, robotics and engineering simulation**,
 
 ## Basic Information
 
-- **Email**: guo_114@outlook.com
+- **Email**: X_729dhs@qq.com
 - **GitHub**: [github.com/729DHS](https://github.com/729DHS)
 - **Website**: [729dhs.site](https://www.729dhs.site/)
 
