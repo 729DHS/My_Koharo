@@ -113,8 +113,24 @@ export interface FriendsIntro {
   exampleYaml?: string;
 }
 
+/**
+ * Self-site info published for others to copy when swapping links.
+ *
+ * `image` / `icon` may be site-relative paths; they are resolved to
+ * absolute URLs at read time so remote sites can hotlink them.
+ */
+export interface FriendSelfInfo {
+  owner: string;
+  desc: string;
+  image: string;
+  icon: string;
+  color?: string;
+}
+
 export interface FriendsConfig {
   intro: FriendsIntro;
+  /** This site's own card info, copyable by others. */
+  self?: FriendSelfInfo;
   data: FriendLink[];
 }
 

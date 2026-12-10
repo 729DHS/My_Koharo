@@ -1,5 +1,6 @@
 ---
 import FriendRequestForm from '@components/friends/FriendRequestForm';
+import FriendSelfInfo from '@components/friends/FriendSelfInfo';
 import FriendsGrid from '@components/friends/FriendsGrid';
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
@@ -24,6 +25,9 @@ const description = t(locale, 'friends.title');
     >
       <div class="mt-4">
         <FriendsGrid client:load />
+      </div>
+      <div class="mb-4">
+        <FriendSelfInfo client:load locale={locale} />
       </div>
       <div class="mb-4">
         <FriendRequestForm client:load locale={locale} />

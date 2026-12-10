@@ -210,6 +210,12 @@ social:
 #   - desc: 站点描述/简介
 #   - image: 头像图片 URL
 #   - color: (可选) 卡片背景色，十六进制格式
+# self: self-site info for others to copy when swapping links
+#   owner: owner nickname
+#   desc: short site description for the friend card
+#   image: avatar path (relative path is resolved to an absolute URL)
+#   icon: site icon path (favicon)
+#   color: optional card background color, hex
 # -----------------------------------------------------------------------------
 friends:
   intro:
@@ -224,6 +230,12 @@ friends:
         desc: 站点简介 # 站点简介
         image: https://your-blog.com/avatar.jpg # 头像链接
         color: "#ffc0cb" # 主题色（可选）
+  self: # self-site info, copyable by others
+    owner: 729DHS
+    desc: 单片机开发、Linux、机器人与嵌入式项目的学习笔记与实践记录
+    image: /img/avatar.webp
+    icon: /favicon_1.ico
+    color: '#4a90e2'
   data: # 友链列表
     - site: 晦鸣小铺
       url: https://pay.ldxp.cn/shop/huiming

@@ -123,6 +123,11 @@ export const uiStrings = {
   'friends.copyConfig': '复制配置',
   'friends.copiedConfig': '已复制!',
   'friends.hint': '提示: 复制上方代码并在下方评论区粘贴发送即可，我会收到的～',
+  'friends.selfHint': '想加本站为友链？复制下面的信息直接填到你的友链配置里即可。',
+  'friends.iconUrl': '站点图标',
+  'friends.copy': '复制',
+  'friends.copied': '已复制',
+  'friends.selfYamlToggle': '查看 YAML 配置',
 
   // ── Code Block ──────────────────────────────────────────────
   'code.copy': '复制代码',

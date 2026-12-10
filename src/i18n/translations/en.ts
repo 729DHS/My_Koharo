@@ -124,6 +124,11 @@ export const uiStrings: UIStrings = {
   'friends.copyConfig': 'Copy Config',
   'friends.copiedConfig': 'Copied!',
   'friends.hint': 'Tip: Copy the code above and paste it in the comment section below.',
+  'friends.selfHint': 'Want to add this site to your friend list? Copy the info below straight into your link config.',
+  'friends.iconUrl': 'Site Icon',
+  'friends.copy': 'Copy',
+  'friends.copied': 'Copied',
+  'friends.selfYamlToggle': 'Show YAML Config',
 
   // ── Code Block ──────────────────────────────────────────────
   'code.copy': 'Copy code',
