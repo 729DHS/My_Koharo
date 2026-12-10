@@ -274,6 +274,14 @@ friends:
       image: https://furinafans.com/favicon/furinafans-32.png
       color: '#7c6cf0'
       tags: [blog]
+    - site: 张萌萌
+      url: https://blog.nw177.cn/
+      owner: 张萌萌
+      desc: 春风得意马蹄疾 一日看尽长安花
+      image: https://blog.nw177.cn/assets/avatar.webp
+      color: '#4bb3fd'
+      tags: [blog]
+      rss: https://blog.nw177.cn/rss.xml
     # - site: 示例博客 A
     #   url: https://example-a.com
     #   owner: Alice

@@ -105,6 +105,8 @@ export interface FriendLink {
   color?: string;
   /** Tags for the Firefly/FuwuLinks-compatible JSON export (e.g. ['blog']). */
   tags?: string[];
+  /** Optional RSS feed URL of the friend's site. */
+  rss?: string;
 }
 
 export interface FriendsIntro {
