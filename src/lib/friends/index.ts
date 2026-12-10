@@ -1,2 +1,2 @@
-export type { ResolvedFriendLink } from './self-info';
-export { getSelfFriendLink, selfFriendLinkToYaml, toAbsoluteUrl } from './self-info';
+export type { FireflyFriendEntry, ResolvedFriendLink } from './self-info';
+export { getSelfFriendLink, selfFriendLinkToYaml, toAbsoluteUrl, toFireflyEntries, toFireflyEntry } from './self-info';

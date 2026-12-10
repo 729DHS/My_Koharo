@@ -129,6 +129,8 @@ export const uiStrings: UIStrings = {
   'friends.copy': 'Copy',
   'friends.copied': 'Copied',
   'friends.selfYamlToggle': 'Show YAML Config',
+  'friends.selfJsonToggle': 'Show JSON Config',
+  'friends.copyJsonConfig': 'Copy JSON',
 
   // ── Code Block ──────────────────────────────────────────────
   'code.copy': 'Copy code',

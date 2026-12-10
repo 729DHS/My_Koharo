@@ -103,6 +103,8 @@ export interface FriendLink {
   desc: string;
   image: string;
   color?: string;
+  /** Tags for the Firefly/FuwuLinks-compatible JSON export (e.g. ['blog']). */
+  tags?: string[];
 }
 
 export interface FriendsIntro {

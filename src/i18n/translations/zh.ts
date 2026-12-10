@@ -128,6 +128,8 @@ export const uiStrings = {
   'friends.copy': '复制',
   'friends.copied': '已复制',
   'friends.selfYamlToggle': '查看 YAML 配置',
+  'friends.selfJsonToggle': '查看 JSON 配置',
+  'friends.copyJsonConfig': '复制 JSON',
 
   // ── Code Block ──────────────────────────────────────────────
   'code.copy': '复制代码',

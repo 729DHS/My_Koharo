@@ -2,7 +2,7 @@ import { friendsSelf } from '@constants/friends-config';
 import { useTranslation } from '@hooks/useTranslation';
 import { useClipboard } from 'foxact/use-clipboard';
 import { useCallback, useState } from 'react';
-import { selfFriendLinkToYaml } from '@/lib/friends';
+import { selfFriendLinkToYaml, toFireflyEntry } from '@/lib/friends';
 
 interface FriendSelfInfoProps {
   /** Page locale, passed explicitly so SSR renders the right language. */
@@ -43,13 +43,20 @@ function CopyRow({
 export default function FriendSelfInfo({ locale: localeOverride }: FriendSelfInfoProps = {}) {
   const { t } = useTranslation(localeOverride);
   const { copied: yamlCopied, copy: copyYaml } = useClipboard({ timeout: 2000 });
+  const { copied: jsonCopied, copy: copyJson } = useClipboard({ timeout: 2000 });
   const [showYaml, setShowYaml] = useState(false);
+  const [showJson, setShowJson] = useState(false);
 
   const yaml = selfFriendLinkToYaml(friendsSelf);
+  const json = JSON.stringify([toFireflyEntry(friendsSelf)], null, 2);
 
   const handleCopyYaml = useCallback(() => {
     copyYaml(yaml);
   }, [copyYaml, yaml]);
+
+  const handleCopyJson = useCallback(() => {
+    copyJson(json);
+  }, [copyJson, json]);
 
   return (
     <div className="mb-4 w-full">
@@ -116,11 +123,31 @@ export default function FriendSelfInfo({ locale: localeOverride }: FriendSelfInf
           >
             {yamlCopied ? t('friends.copiedConfig') : t('friends.copyConfig')}
           </button>
+          <button
+            type="button"
+            onClick={() => setShowJson((v) => !v)}
+            className="rounded-xl border-2 border-gray-200 border-dashed px-3 py-2 font-bold text-gray-600 text-sm transition-colors hover:border-pink-300 hover:text-pink-500 dark:border-gray-700 dark:text-gray-300 dark:hover:border-pink-700 dark:hover:text-pink-300"
+          >
+            {t('friends.selfJsonToggle')}
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyJson}
+            className="rounded-xl bg-pink-100 px-3 py-2 font-bold text-pink-600 text-sm transition-colors hover:bg-pink-200 dark:bg-pink-900/30 dark:text-pink-300 dark:hover:bg-pink-900/50"
+          >
+            {jsonCopied ? t('friends.copiedConfig') : t('friends.copyJsonConfig')}
+          </button>
         </div>
 
         {showYaml && (
           <pre className="mt-3 overflow-x-auto rounded-xl border-2 border-gray-100 bg-gray-50 p-4 font-mono text-gray-600 text-xs leading-relaxed dark:border-gray-700 dark:bg-gray-950/50 dark:text-gray-300">
             {yaml}
+          </pre>
+        )}
+
+        {showJson && (
+          <pre className="mt-3 overflow-x-auto rounded-xl border-2 border-gray-100 bg-gray-50 p-4 font-mono text-gray-600 text-xs leading-relaxed dark:border-gray-700 dark:bg-gray-950/50 dark:text-gray-300">
+            {json}
           </pre>
         )}
       </div>

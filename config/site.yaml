@@ -267,6 +267,13 @@ friends:
       desc: Go with the flow.
       image: https://iwexe.de/avatar.webp
       color: '#5b8def'
+    - site: Furinafans
+      url: https://furinafans.com/
+      owner: HuXiaotao
+      desc: 基于 Astro 框架和 Firefly 模板开发的清新美观且现代化个人博客
+      image: https://furinafans.com/favicon/furinafans-32.png
+      color: '#7c6cf0'
+      tags: [blog]
     # - site: 示例博客 A
     #   url: https://example-a.com
     #   owner: Alice
