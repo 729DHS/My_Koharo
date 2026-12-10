@@ -243,6 +243,18 @@ friends:
       desc: 李工的blog
       image: /img/hdochub.jpg
       color: '#191717'
+    - site: Odd.G | 奇怪先生
+      url: https://www.3181314.xyz/
+      owner: 奇怪先生
+      desc: 记录思考、技术与生活碎片
+      image: https://www.3181314.xyz/assets/images/aut.webp
+      color: '#3fb98f'
+    - site: 致靖的博客
+      url: https://iwexe.de/
+      owner: 致靖
+      desc: Go with the flow.
+      image: https://iwexe.de/avatar.webp
+      color: '#5b8def'
     # - site: 示例博客 A
     #   url: https://example-a.com
     #   owner: Alice
