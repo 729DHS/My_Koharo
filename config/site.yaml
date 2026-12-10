@@ -290,6 +290,22 @@ friends:
       color: '#7c9cf5'
       tags: [blog]
       rss: https://blog.cosine.ren/rss.xml
+    - site: 年华
+      url: https://blog.amamo.top/
+      owner: 年华
+      desc: 分享生活和技术。
+      image: https://q1.qlogo.cn/g?b=qq&nk=1323860289&s=640
+      color: '#e0a03c'
+      tags: [blog]
+      rss: https://blog.amamo.top/rss.xml
+    - site: DcElysion
+      url: https://blog.dcelysion.cn/
+      owner: Darcy
+      desc: 唯有那份炫目，未曾忘却
+      image: https://blog.dcelysion.cn/avatar.jpg
+      color: '#5b7fd4'
+      tags: [blog]
+      rss: https://blog.dcelysion.cn/rss.xml
     # - site: 示例博客 A
     #   url: https://example-a.com
     #   owner: Alice
